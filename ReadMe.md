@@ -2,6 +2,8 @@
 
 An online marketplace application designed for Dalhousie University community members to buy, sell, and trade items. This platform supports various e-commerce features including regular listings, bidding, reviews, messaging between users, and secure payments.
 
+Built as a team project at Dalhousie University. The repository contains both the Spring Boot backend (`dalhousie-marketplace-backend/`) and the React frontend (`dalhousie-marketplace-frontend/`).
+
 ## Table of Contents
 
 - [Features](#features)
@@ -12,15 +14,15 @@ An online marketplace application designed for Dalhousie University community me
   - [Frontend Setup](#frontend-setup)
   - [Database Setup](#database-setup)
   - [External Services Configuration](#external-services-configuration)
-- [Test Driven Development](./Documentation/TDD#test-driven-development)
-- [Usage Scenarios](./Documentation/#usage-scenarios)
+- [Test Driven Development](./Documentation/TDD.md)
+- [Usage Scenarios](./Documentation/UsageScenario.md)
   - [User Authentication](./Documentation/UsageScenario.md#user-authentication)
-  - [Listing Management](./Documentation/UsageScenario#listing-management)
-  - [Shopping Features](./Documentation/UsageScenario#shopping-features)
-  - [Bidding System](./Documentation/UsageScenario#bidding-system)
-  - [Messaging and Notifications](./Documentation/UsageScenario#messaging-and-notifications)
-  - [Reviews and Ratings](./Documentation/UsageScenario#reviews-and-ratings)
-  - [User Preferences](./Documentation/UsageScenario#user-preferences)
+  - [Listing Management](./Documentation/UsageScenario.md#listing-management)
+  - [Shopping Features](./Documentation/UsageScenario.md#shopping-features)
+  - [Bidding System](./Documentation/UsageScenario.md#bidding-system)
+  - [Messaging and Notifications](./Documentation/UsageScenario.md#messaging-and-notifications)
+  - [Reviews and Ratings](./Documentation/UsageScenario.md#reviews-and-ratings)
+  - [User Preferences](./Documentation/UsageScenario.md#user-preferences)
 
 ## Features
 
@@ -130,13 +132,13 @@ npm -v
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/your-username/dalhousie-marketplace-backend.git
-   cd dalhousie-marketplace-backend
+   git clone https://github.com/Kriti0301/Dalmarketplace.git
+   cd Dalmarketplace/dalhousie-marketplace-backend
    ```
 
 2. **Configure application properties**
    
-   Create or modify `src/main/resources/application.properties`:
+   This file is not committed (it holds secrets). Create `src/main/resources/application.properties`:
    ```properties
    # Database Configuration
    spring.datasource.url=jdbc:mysql://localhost:3306/dalhousie_marketplace?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC
@@ -165,8 +167,7 @@ npm -v
    spring.servlet.multipart.max-file-size=10MB
    spring.servlet.multipart.max-request-size=10MB
    
-   # Application Base URL (for email links and Stripe redirects) 
-   Kindly note that if you deployed the application on a local server like 172.*.** you should point to your specific url
+   # Application Base URL (frontend URL used in email links and Stripe redirects)
    app.base-url=http://localhost:3000
 
    
@@ -181,6 +182,8 @@ npm -v
    ```bash
    java -jar target/dalhousie-marketplace-backend-0.0.1-SNAPSHOT.jar
    ```
+
+   The API starts on `http://localhost:8080`.
 
    Alternatively, you can run using Maven:
    ```bash
@@ -223,12 +226,11 @@ npm -v
 
 ### Frontend Setup
 
-The frontend code is  in the dalhousie-marketplace-frontend sub-folder 
+The frontend is in the `dalhousie-marketplace-frontend/` folder of this repository.
 
-1. **Clone the frontend repository**
+1. **Go to the frontend folder**
    ```bash
-   git clone https://git.cs.dal.ca/courses/2025-winter/csci-5308/group03/-/tree/Main/dalhousie-marketplace-frontend
-   cd dalhousie-marketplace-frontend
+   cd Dalmarketplace/dalhousie-marketplace-frontend
    ```
 
 2. **Install dependencies**
@@ -238,16 +240,21 @@ The frontend code is  in the dalhousie-marketplace-frontend sub-folder
 
 3. **Configure environment variables**
    
-   Create a `.env` file:
+   Set the backend URL in `.env` (WebSocket connections use the same URL with `/ws`):
    ```
-   REACT_APP_API_URL=http://localhost:8080/api
-   REACT_APP_WEBSOCKET_URL=ws://localhost:8080/ws
+   REACT_APP_BACKEND_BASE_URL=http://localhost:8080
    ```
 
 4. **Run the development server**
    ```bash
    npm start
    ```
+
+   The app opens on `http://localhost:3000`.
+
+## CI/CD
+
+The project was developed on Dalhousie's GitLab, and `.gitlab-ci.yml` defines the pipeline used there: build (Maven and npm), test, code-smell analysis (DesigniteJava), publishing Docker images for the backend and frontend to Docker Hub, and deployment over SSH. The pipeline does not run on GitHub.
 
 # Test Driven Development
 
@@ -261,6 +268,9 @@ The project follows Test-Driven Development (TDD) principles. For details, see o
    # Backend tests
    cd dalhousie-marketplace-backend
    mvn test
+   ```
+
+   Note: `src/test/resources/application-test.properties` points to the course's MySQL test database at Dalhousie, which is not publicly accessible. To run the database-backed tests locally, point `spring.datasource.*` at your own MySQL instance and set `TEST_DB_PASSWORD`.
 
 
 ## Usage Scenarios
